@@ -119,6 +119,12 @@ namespace ProjectManagement.services
 
             mapper.Map(request, user);
 
+            
+            if (!string.IsNullOrEmpty(request.EmployeePassword))
+            {
+                user.EmployeePassword = BCrypt.Net.BCrypt.HashPassword(request.EmployeePassword);
+            }
+
             await context.SaveChangesAsync();
 
             return mapper.Map<EmployeeResponse>(user);
